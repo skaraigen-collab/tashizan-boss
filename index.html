@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>たしざんボス戦</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="is-home">
+  <!-- ===== HOME ===== -->
+  <div id="home-shell" class="home-shell">
+    <!-- 指定画像を中央に、透過・位置ずれなしで表示 -->
+    <img
+      class="home-visual"
+      src="https://i.postimg.cc/4xPtNXQM/DCA0148D-5C3F-4C3C-BA77-D4363403B533.png"
+      alt=""
+      aria-hidden="true"
+    />
+    <header class="top-ui">
+      <button class="hamburger-btn" aria-label="メニュー" id="hamburgerBtn">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <nav id="nav-menu" class="overlay-menu" aria-hidden="true">
+      <div class="overlay-inner">
+        <button class="overlay-item" id="menu-home">Home</button>
+        <button class="overlay-item" id="menu-sync">ログイン・同期</button>
+      </div>
+    </nav>
+
+    <main class="home-main">
+  <button class="start-btn" id="btn-start">
+    <span class="start-icon">★</span>
+    <span class="start-text">START</span>
+  </button>
+
+  <!-- 間違い記録コピー用の隠しボタン -->
+  <button
+    class="secret-copy-btn"
+    id="btnCopyWrongLog"
+    type="button"
+    aria-label="間違い記録をコピー"
+  >
+    log
+  </button>
+</main>
+  </div>
+
+  <!-- ===== BATTLE ===== -->
+  <div id="battle-shell" class="app hidden">
+    <!-- 戦闘中も開ける、HOMEのみのメニュー（ひきざんざむらいと同じ形） -->
+    <button class="hamburger-btn" id="battleHamburgerBtn"
+            aria-label="メニュー" aria-controls="battle-nav-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="battle-nav-menu" class="overlay-menu" aria-hidden="true">
+      <div class="overlay-inner">
+        <button class="overlay-item" id="battle-menu-home">Home</button>
+      </div>
+    </nav>
+    <div class="arena" id="arena">
+      <!-- 足し算版の水しぶき演出（元の足し算ボス戦） -->
+      <!-- 上：敵 -->
+      <div class="zone enemyZone">
+        <div class="status enemy">
+          <div class="bossLabelRow"><span id="bossLevelLabel">BOSS 1 / 5</span><span id="bossTimeLabel">5.0秒 × 3</span></div>
+          <div class="hpBar"><div class="hpFill" id="enemyHp"></div></div>
+        </div>
+
+        <div class="enemyChar" id="enemyChar">
+          <img id="enemyImg" src="" alt="" />
+        </div>
+      </div>
+
+      <!-- 中：式 -->
+      <div class="zone midZone">
+        <div class="eqWrap">
+          <div class="eqCard" id="eqCard">
+            <div class="eqText" id="eqText">3 + 4 = <span class="q">?</span></div>
+          </div>
+        </div>
+        <div class="retryGrid hidden" id="grid25" aria-hidden="true"></div>
+      </div>
+
+      <!-- 下：自分 -->
+      <div class="zone meZone">
+        <div class="status me">
+          <div class="hpBar"><div class="hpFill" id="meHp"></div></div>
+        </div>
+
+        <div class="meChar">
+          <img id="meImg" src="" alt="" />
+        </div>
+      </div>
+
+      <div class="fxLayer" id="fxLayer"></div>
+      <div class="screenSplash" id="screenSplash"></div>
+      <!-- CLEAR（画像＋ボタン） -->
+      <div class="ov" id="ovWin">
+        <div class="clearImageWrap">
+          <img
+            class="clearImage" id="clearImage"
+            src="https://i.postimg.cc/cCHVKxpK/B7777D4F-69C4-4435-9560-1CB7AAF2DDEC.png"
+            alt="CLEAR"
+          />
+          <div class="resultLine" id="resultLine"></div>
+          <div class="clearBtns">
+            <button class="clearBtn" id="btnBackHome">もどる</button>
+            <button class="clearBtn primary" id="btnAgainWin">もういっかい</button>
+          </div>
+        </div>
+      </div>
+
+ 
+      <!-- OVER -->
+      <div class="ov" id="ovLose">
+        <div class="loseImageWrap">
+          <img
+            class="loseImage"
+            src="https://i.postimg.cc/rFGSd19F/69011EC8-F139-40E1-80A5-BC1A17D23E52.png"
+            alt="LOSE"
+          />
+          <div class="loseRecord" id="loseRecord"></div>
+          <div class="clearBtns">
+            <button class="clearBtn primary" id="btnAgainLose">START</button>
+            <button class="clearBtn" id="btnBackHome2">もどる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下：テンキー -->
+    <div class="panel">
+      <div class="mini-pad" id="mini-pad"></div>
+    </div>
+  </div>
+
+  <div id="sync-panel" class="sync-panel hidden" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+    <section class="sync-card">
+      <h2 id="sync-title">ログイン・同期</h2>
+      <p id="sync-account"></p><p id="sync-status" role="status"></p>
+      <button id="sync-login">Googleでログイン</button>
+      <button id="sync-retry" hidden>今すぐ同期</button>
+      <button id="sync-recover" hidden>クラウドの記録を読み込む</button>
+      <button id="sync-backup">記録をバックアップ</button>
+      <button id="sync-logout" hidden>ログアウト</button>
+      <p>同期済みを確認してから端末を切り替えてください。</p>
+      <button id="sync-close">閉じる</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
